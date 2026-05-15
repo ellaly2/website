@@ -1,0 +1,16 @@
+export const colors = {
+  periwinkle: "#8B9FE8",
+  periwinkleDark: "#6B7FD4",
+  periwinkleLight: "#B8C5F5",
+  periwinklePale: "#D4DCF8",
+  night: "#0A0D1A",
+  nightMid: "#0F1428",
+  nightLight: "#141930",
+  moonGlow: "#E8EDFF",
+  starWhite: "#F0F4FF",
+  accent: "#C5AAFF",
+  accentWarm: "#FFB8D4",
+  textPrimary: "#E8EDFF",
+  textSecondary: "#A0B0E0",
+  textMuted: "#6880B8",
+};
