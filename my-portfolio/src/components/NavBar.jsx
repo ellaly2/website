@@ -9,7 +9,7 @@ export default function NavBar({ active, setActive }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = ["Home", "Projects", "Experience", "Art", "Contact"];
+  const navItems = ["Home", "Projects", "Experience", "Art"];
 
   return (
     <nav style={{
@@ -29,7 +29,6 @@ export default function NavBar({ active, setActive }) {
           letterSpacing: "0.1em", cursor: "pointer",
         }}
       >
-        ✦ COSMO.DEV
       </div>
 
       <div style={{ display: "flex", gap: "2rem" }}>

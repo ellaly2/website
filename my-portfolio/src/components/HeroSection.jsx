@@ -41,13 +41,6 @@ export default function HeroSection({ setActive }) {
         transition: "all 1s ease 0.4s",
         maxWidth: "680px", margin: "0 auto", width: "100%",
       }}>
-        <p style={{
-          fontFamily: "'Raleway', sans-serif",
-          fontSize: "0.8rem", letterSpacing: "0.35em", textTransform: "uppercase",
-          color: colors.periwinkle, marginBottom: "1.2rem",
-        }}>
-          Game Dev · Robotics · Creative Technologist
-        </p>
 
         <h1 style={{
           fontFamily: "'Cinzel Decorative', serif",
@@ -60,12 +53,12 @@ export default function HeroSection({ setActive }) {
 
         <div style={{
           fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "clamp(1.1rem, 3vw, 1.8rem)",
+          fontSize: "clamp(1.1rem, 3vw, 1.5rem)",
           color: colors.periwinkleLight,
           marginBottom: "2rem", fontStyle: "italic", letterSpacing: "0.05em",
           minHeight: "2.5rem",
         }}>
-          <TypewriterText text="Building worlds, bots, and beautiful things." trigger={heroReady} speed={50} />
+          <TypewriterText text="I’m Ella Ly, a third-year Computer Science student at Simon Fraser University with a passion for building intelligent and interactive technology!" trigger={heroReady} speed={50} />
         </div>
 
         <p style={{
@@ -73,8 +66,7 @@ export default function HeroSection({ setActive }) {
           color: colors.textSecondary, fontSize: "1rem",
           maxWidth: "480px", margin: "0 auto 2.5rem", lineHeight: 1.7,
         }}>
-          I craft interactive experiences at the intersection of code and creativity —
-          from game engines to robotic arms to ink on screen.
+          Whether it’s robotics, game development, or AI, I love exploring how software can bring ideas to life!
         </p>
 
         <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
@@ -93,46 +85,7 @@ export default function HeroSection({ setActive }) {
           >
             View My Work
           </button>
-          <button
-            onClick={() => { setActive("Contact"); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
-            style={{
-              fontFamily: "'Raleway', sans-serif",
-              fontSize: "0.82rem", letterSpacing: "0.18em", textTransform: "uppercase",
-              padding: "0.85rem 2.2rem", background: "transparent",
-              color: colors.periwinkleLight,
-              border: "1px solid rgba(139,159,232,0.4)",
-              borderRadius: "2px", cursor: "pointer", transition: "all 0.3s ease",
-            }}
-            onMouseEnter={e => { e.target.style.borderColor = colors.periwinkle; e.target.style.transform = "translateY(-2px)"; }}
-            onMouseLeave={e => { e.target.style.borderColor = "rgba(139,159,232,0.4)"; e.target.style.transform = "translateY(0)"; }}
-          >
-            Get in Touch
-          </button>
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div style={{
-        position: "absolute", bottom: "2.5rem",
-        display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem",
-        opacity: heroReady ? 0.6 : 0, transition: "opacity 1s ease 2s",
-      }}>
-        <span style={{ fontFamily: "'Raleway', sans-serif", fontSize: "0.65rem", letterSpacing: "0.2em", color: colors.textMuted, textTransform: "uppercase" }}>Scroll</span>
-        <div style={{ width: "1px", height: "40px", background: `linear-gradient(to bottom, ${colors.textMuted}, transparent)`, animation: "scrollPulse 2s ease-in-out infinite" }} />
-      </div>
-
-      {/* Skills strip */}
-      <div style={{
-        position: "absolute", bottom: "5rem", left: 0, right: 0,
-        display: "flex", justifyContent: "center", gap: "3rem", flexWrap: "wrap",
-        opacity: heroReady ? 0.5 : 0, transition: "opacity 1.5s ease 1.2s",
-      }}>
-        {skills.map(s => (
-          <div key={s.name} style={{ textAlign: "center" }}>
-            <div style={{ fontSize: "1.3rem", marginBottom: "0.2rem" }}>{s.icon}</div>
-            <div style={{ fontFamily: "'Raleway', sans-serif", fontSize: "0.65rem", letterSpacing: "0.18em", textTransform: "uppercase", color: colors.textMuted }}>{s.name}</div>
-          </div>
-        ))}
       </div>
     </section>
   );

@@ -6,7 +6,6 @@ import HeroSection from "./components/HeroSection";
 import ProjectsSection from "./components/ProjectsSection";
 import ExperienceSection from "./components/ExperienceSection";
 import ArtSection from "./components/ArtSection";
-import ContactSection from "./components/ContactSection";
 
 function Footer() {
   return (
@@ -21,23 +20,21 @@ export default function App() {
   const [activeNav, setActiveNav] = useState("Home");
 
   useEffect(() => {
-    const sections = ["home", "projects", "experience", "art", "contact"];
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            const id = e.target.id;
-            setActiveNav(id.charAt(0).toUpperCase() + id.slice(1));
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-    sections.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
+    const sections = ["home", "projects", "experience", "art"];
+    const onScroll = () => {
+      const midpoint = window.scrollY + window.innerHeight / 2;
+      let current = "Home";
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= midpoint) {
+          current = id.charAt(0).toUpperCase() + id.slice(1);
+        }
+      }
+      setActiveNav(current);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
@@ -91,7 +88,6 @@ export default function App() {
           <ProjectsSection />
           <ExperienceSection />
           <ArtSection />
-          <ContactSection />
           <Footer />
         </div>
       </div>

@@ -52,7 +52,7 @@ export default function ExperienceSection() {
                         <span style={{ fontSize: "1.2rem" }}>{exp.icon}</span>
                         <h3 style={{ fontFamily: "'Cinzel', serif", fontSize: "1rem", color: colors.moonGlow, margin: 0, letterSpacing: "0.05em" }}>{exp.role}</h3>
                       </div>
-                      <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: "0.82rem", color: colors.periwinkle, margin: 0 }}>{exp.company}</p>
+                      <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: "0.82rem", color: colors.periwinkle, margin: 0 }}>{exp.company} · {exp.location}</p>
                     </div>
                     <span style={{ fontFamily: "'Raleway', sans-serif", fontSize: "0.72rem", letterSpacing: "0.1em", color: colors.textMuted, whiteSpace: "nowrap" }}>{exp.period}</span>
                   </div>

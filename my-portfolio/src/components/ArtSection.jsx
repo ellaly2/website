@@ -5,89 +5,155 @@ import { RevealBox } from "./shared";
 
 export default function ArtSection() {
   const [hovered, setHovered] = useState(null);
+  const [lightbox, setLightbox] = useState(null);
 
   return (
-    <section id="art" style={{ padding: "8rem 2rem", maxWidth: "1100px", margin: "0 auto" }}>
+    <section id="art" style={{ padding: "8rem 2rem", maxWidth: "1200px", margin: "0 auto" }}>
       <RevealBox>
-        <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: "0.75rem", letterSpacing: "0.3em", textTransform: "uppercase", color: colors.periwinkle, marginBottom: "0.8rem" }}>Creative Side</p>
-        <h2 style={{ fontFamily: "'Cinzel Decorative', serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", color: colors.moonGlow, marginBottom: "0.8rem" }}>Art Gallery</h2>
+        <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: "0.75rem", letterSpacing: "0.3em", textTransform: "uppercase", color: colors.periwinkle, marginBottom: "0.8rem" }}>Creative Work</p>
+        <h2 style={{ fontFamily: "'Cinzel Decorative', serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", color: colors.moonGlow, marginBottom: "0.8rem" }}>Art & Illustration</h2>
         <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: "1rem", color: colors.textSecondary, maxWidth: "520px", lineHeight: 1.7, marginBottom: "3.5rem" }}>
-          Beyond code, I draw. These are original illustrations — cosmic mythology, character designs, and digital paintings. Commissions open.
+          I create the art for my own games, applying artistic creativity across character design, concept art, and world-building
         </p>
       </RevealBox>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "1rem" }}>
+      {/* Grid */}
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+        gap: "0.75rem",
+      }}>
         {artworks.map((art, i) => (
-          <RevealBox key={art.title} delay={i * 0.07}>
+          <RevealBox key={i} delay={Math.min(i * 0.03, 0.4)}>
             <div
+              onClick={() => setLightbox(i)}
               onMouseEnter={() => setHovered(i)}
               onMouseLeave={() => setHovered(null)}
               style={{
-                position: "relative", borderRadius: "4px", overflow: "hidden",
-                aspectRatio: i % 3 === 0 ? "3/4" : "4/3",
-                cursor: "pointer", border: "1px solid rgba(139,159,232,0.1)",
-                transition: "all 0.4s ease",
-                transform: hovered === i ? "scale(1.02)" : "scale(1)",
+                position: "relative",
+                width: "100%",
+                paddingBottom: "100%", 
+                borderRadius: "4px",
+                overflow: "hidden",
+                cursor: "pointer",
+                border: `1px solid ${hovered === i ? "rgba(139,159,232,0.4)" : "rgba(139,159,232,0.1)"}`,
+                transition: "all 0.3s ease",
+                boxShadow: hovered === i ? `0 8px 32px rgba(0,0,0,0.5), 0 0 20px rgba(139,159,232,0.1)` : "none",
               }}
             >
-              <div style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg, ${art.color}88 0%, ${colors.nightMid} 100%)` }} />
-
-              <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.2 }} viewBox="0 0 300 300">
-                <circle cx="150" cy="150" r="80" fill="none" stroke="white" strokeWidth="0.5" strokeDasharray="8 6" />
-                <circle cx="150" cy="150" r="50" fill="none" stroke="white" strokeWidth="0.5" />
-                {[0, 45, 90, 135, 180, 225, 270, 315].map(a => (
-                  <line key={a}
-                    x1={150 + Math.cos(a * Math.PI / 180) * 50} y1={150 + Math.sin(a * Math.PI / 180) * 50}
-                    x2={150 + Math.cos(a * Math.PI / 180) * 90} y2={150 + Math.sin(a * Math.PI / 180) * 90}
-                    stroke="white" strokeWidth="0.5"
-                  />
-                ))}
-                <circle cx="150" cy="150" r="4" fill="white" opacity="0.4" />
-              </svg>
-
+              <img
+                src={art.src}
+                alt=""
+                style={{
+                  position: "absolute", inset: 0,
+                  width: "100%", height: "100%",
+                  objectFit: "cover",
+                  transition: "transform 0.5s ease",
+                  transform: hovered === i ? "scale(1.06)" : "scale(1)",
+                }}
+              />
+              {/* Hover overlay */}
               <div style={{
                 position: "absolute", inset: 0,
-                background: "linear-gradient(to top, rgba(10,13,26,0.95) 0%, transparent 60%)",
-                opacity: hovered === i ? 1 : 0.6, transition: "opacity 0.4s",
-              }} />
-
-              <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "1.2rem" }}>
-                <h3 style={{ fontFamily: "'Cinzel', serif", fontSize: "0.95rem", color: colors.moonGlow, margin: 0, letterSpacing: "0.05em" }}>{art.title}</h3>
-                <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: "0.72rem", color: colors.textMuted, margin: "0.2rem 0 0", letterSpacing: "0.1em" }}>{art.medium}</p>
+                background: "rgba(10,13,26,0.35)",
+                opacity: hovered === i ? 1 : 0,
+                transition: "opacity 0.3s",
+                display: "flex", alignItems: "center", justifyContent: "center",
+              }}>
+                <span style={{
+                  fontFamily: "'Raleway', sans-serif",
+                  fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase",
+                  color: colors.periwinkleLight,
+                  padding: "6px 14px",
+                  border: "1px solid rgba(180,197,245,0.4)",
+                  borderRadius: "2px",
+                }}>View</span>
               </div>
-
-              <div style={{
-                position: "absolute", top: "1rem", right: "1rem",
-                opacity: hovered === i ? 1 : 0, transition: "opacity 0.3s",
-                fontFamily: "'Raleway', sans-serif", fontSize: "0.65rem",
-                letterSpacing: "0.15em", textTransform: "uppercase",
-                color: colors.periwinkleLight, padding: "4px 10px",
-                border: "1px solid rgba(180,197,245,0.3)", borderRadius: "2px",
-              }}>View Full</div>
             </div>
           </RevealBox>
         ))}
       </div>
 
-      <RevealBox delay={0.3}>
-        <div style={{ textAlign: "center", marginTop: "3rem" }}>
-          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", fontStyle: "italic", color: colors.textSecondary, marginBottom: "1.2rem" }}>
-            Interested in a commission or print?
-          </p>
+      {/* Lightbox */}
+      {lightbox !== null && (
+        <div
+          onClick={() => setLightbox(null)}
+          style={{
+            position: "fixed", inset: 0, zIndex: 999,
+            background: "rgba(5,7,15,0.92)",
+            backdropFilter: "blur(12px)",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            padding: "2rem",
+            animation: "fadeIn 0.2s ease",
+          }}
+        >
+          {/* Prev / Next */}
           <button
-            onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={e => { e.stopPropagation(); setLightbox(l => (l - 1 + artworks.length) % artworks.length); }}
             style={{
-              fontFamily: "'Raleway', sans-serif", fontSize: "0.78rem", letterSpacing: "0.18em", textTransform: "uppercase",
-              padding: "0.8rem 2rem", background: "transparent", color: colors.periwinkleLight,
-              border: "1px solid rgba(139,159,232,0.35)", borderRadius: "2px", cursor: "pointer", transition: "all 0.3s ease",
+              position: "absolute", left: "1.5rem",
+              background: "none", border: "1px solid rgba(139,159,232,0.3)",
+              color: colors.periwinkleLight, fontSize: "1.2rem",
+              width: "44px", height: "44px", borderRadius: "50%", cursor: "pointer",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              transition: "all 0.2s",
             }}
-            onMouseEnter={e => { e.target.style.borderColor = colors.periwinkle; e.target.style.color = colors.moonGlow; }}
-            onMouseLeave={e => { e.target.style.borderColor = "rgba(139,159,232,0.35)"; e.target.style.color = colors.periwinkleLight; }}
-          >
-            Let's Collaborate →
-          </button>
+            onMouseEnter={e => e.currentTarget.style.borderColor = colors.periwinkle}
+            onMouseLeave={e => e.currentTarget.style.borderColor = "rgba(139,159,232,0.3)"}
+          >‹</button>
+
+          <img
+            src={artworks[lightbox].src}
+            alt=""
+            onClick={e => e.stopPropagation()}
+            style={{
+              maxWidth: "min(90vw, 900px)",
+              maxHeight: "85vh",
+              objectFit: "contain",
+              borderRadius: "4px",
+              border: "1px solid rgba(139,159,232,0.15)",
+              boxShadow: "0 40px 120px rgba(0,0,0,0.8)",
+            }}
+          />
+
+          <button
+            onClick={e => { e.stopPropagation(); setLightbox(l => (l + 1) % artworks.length); }}
+            style={{
+              position: "absolute", right: "1.5rem",
+              background: "none", border: "1px solid rgba(139,159,232,0.3)",
+              color: colors.periwinkleLight, fontSize: "1.2rem",
+              width: "44px", height: "44px", borderRadius: "50%", cursor: "pointer",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              transition: "all 0.2s",
+            }}
+            onMouseEnter={e => e.currentTarget.style.borderColor = colors.periwinkle}
+            onMouseLeave={e => e.currentTarget.style.borderColor = "rgba(139,159,232,0.3)"}
+          >›</button>
+
+          {/* Close hint */}
+          <div style={{
+            position: "absolute", top: "1.5rem", right: "1.5rem",
+            fontFamily: "'Raleway', sans-serif", fontSize: "0.7rem",
+            letterSpacing: "0.15em", color: colors.textMuted,
+            textTransform: "uppercase",
+          }}>
+            click anywhere to close
+          </div>
+
+          {/* Counter */}
+          <div style={{
+            position: "absolute", bottom: "1.5rem",
+            fontFamily: "'Raleway', sans-serif", fontSize: "0.72rem",
+            letterSpacing: "0.15em", color: colors.textMuted,
+          }}>
+            {lightbox + 1} / {artworks.length}
+          </div>
         </div>
-      </RevealBox>
+      )}
+
+      <style>{`
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      `}</style>
     </section>
   );
 }
