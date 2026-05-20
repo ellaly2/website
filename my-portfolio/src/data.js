@@ -38,11 +38,20 @@ export const projects = [
   {
     title: "Maze Craze",
     type: "Game Dev · AI",
-    description: "A maze race game where you compete against an A* pathfinding AI to reach the exit while evading an RL agent that learns from your movements over time to hunt you down.",
+    description: "A maze race game where you compete against an A* pathfinding AI to reach the exit while evading an RL agent that learns from your movements over time to hunt you down. The maze is generated using Depth-First Search",
     tags: ["Unity", "C#", "A* Pathfinding", "Reinforcement Learning"],
     color: colors.periwinkle,
     icon: "🌀",
     link: "https://github.com/pimkwansomchit/CMPT310_MazeGame",
+  },
+  {
+    title: "Hinto",
+    type: "Word Game",
+    description: "Guess the secret word with unlimited tries. Each guess returns semantic hints on how close you are — and a dog that changes expression based on how hot or cold you're getting.",
+    tags: ["Word Game", "Semantic Similarity", "NLP"],
+    color: "#F9D98A",
+    icon: "🐶",
+    link: "https://hinto.vercel.app/",
   },
   {
     title: "NomNomAI",
