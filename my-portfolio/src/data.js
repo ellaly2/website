@@ -96,7 +96,7 @@ export const experience = [
     role: "Computer Science Peer Tutor",
     company: "SFU Computer Science Tutors",
     location: "SFU",
-    period: "Sept 2024 – Aug 202",
+    period: "Sept 2024 – Aug 2022",
     description: "Provided over 70 hours of drop-in tutoring to support students across computing courses. Committed to 3+ hours of weekly office hours open to all CS students, adapting explanations to diverse learning styles through visual solutions and hands-on debugging.",
     highlights: ["Teaching", "Debugging", "Communication", "CS Fundamentals"],
     icon: "📚",

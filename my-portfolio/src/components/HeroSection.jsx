@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { colors } from "../constants";
 import { skills } from "../data";
 import { TypewriterText } from "./shared";
+import resumePdf from "../../public/assets/Ella_Ly_Resume.pdf"
 
 export default function HeroSection({ setActive }) {
   const [heroReady, setHeroReady] = useState(false);
@@ -85,6 +86,29 @@ export default function HeroSection({ setActive }) {
           >
             View My Work
           </button>
+          <a
+            href={resumePdf}
+            download="Ella_Ly_Resume.pdf"
+            style={{
+              fontFamily: "'Raleway', sans-serif",
+              fontSize: "0.82rem", letterSpacing: "0.18em", textTransform: "uppercase",
+              padding: "0.85rem 2.2rem",
+              background: "transparent", color: colors.periwinkleLight,
+              border: `1px solid ${colors.periwinkle}`, borderRadius: "2px",
+              cursor: "pointer", textDecoration: "none", display: "inline-block",
+              transition: "all 0.3s ease",
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.background = "rgba(139,159,232,0.15)";
+              e.currentTarget.style.transform = "translateY(-2px)";
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.background = "transparent";
+              e.currentTarget.style.transform = "translateY(0)";
+            }}
+          >
+            Download Resume
+          </a>
         </div>
       </div>
     </section>
